@@ -11,7 +11,7 @@
     </parent>
     <groupId>io.github.yaforster</groupId>
     <artifactId>trails-printer-pdf</artifactId>
-    <version>0.0.1</version>
+    <version>0.4.0</version>
     <name>Trails PDF Printer</name>
     <description>PDF reports for persisted Trails test results.</description>
     <url>https://github.com/yaforster/trails-printer-pdf</url>
@@ -42,7 +42,7 @@
     </issueManagement>
     <properties>
         <java.version>25</java.version>
-        <trails.version>0.0.1</trails.version>
+        <trails.version>0.4.0</trails.version>
         <openhtmltopdf-pdfbox.version>1.0.10</openhtmltopdf-pdfbox.version>
         <spotless-maven-plugin.version>3.10.4</spotless-maven-plugin.version>
         <spotless-maven-plugin.eclipse.version>4.41</spotless-maven-plugin.eclipse.version>

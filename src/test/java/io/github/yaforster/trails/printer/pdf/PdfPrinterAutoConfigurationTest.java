@@ -87,7 +87,7 @@ class PdfPrinterAutoConfigurationTest {
             return new TrailsPersistenceRegistration(new AdapterId("test-persistence"),
                     new TrailsPersistenceRegistration.Ports(mock(), mock(), mock(), mock(), mock(), mock(), mock(),
                             mock(), mock(), mock(), mock(), mock(), mock(), mock(), mock(), mock(), mock(), mock(),
-                            mock()));
+                            mock(), mock()));
         }
 
         @Bean

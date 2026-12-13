@@ -63,6 +63,10 @@
                 <span class="header-meta-label">Label</span>
                 <span class="header-meta-value" th:text="${context.label} ?: 'n/a'">n/a</span>
             </div>
+            <div class="header-meta-item" th:if="${not #lists.isEmpty(context.tagLabels)}">
+                <span class="header-meta-label">Tags</span>
+                <span class="header-meta-value" th:text="${#strings.listJoin(context.tagLabels, ', ')}"></span>
+            </div>
             <div class="header-meta-item">
                 <span class="header-meta-label">Attached Test Set Results</span>
                 <span class="header-meta-value" th:text="${#lists.size(context.testSetPrintContexts)}">0</span>
@@ -91,6 +95,10 @@
                 <div class="header-meta-item">
                     <span class="header-meta-label">Path Results</span>
                     <span class="header-meta-value" th:text="${#lists.size(testSetResult.pathPrintContexts)}">0</span>
+                </div>
+                <div class="header-meta-item" th:if="${not #lists.isEmpty(testSetResult.tagLabels)}">
+                    <span class="header-meta-label">Tags</span>
+                    <span class="header-meta-value" th:text="${#strings.listJoin(testSetResult.tagLabels, ', ')}"></span>
                 </div>
             </div>
 
@@ -123,6 +131,10 @@
                         <div class="header-meta-item">
                             <span class="header-meta-label">Actions in Path</span>
                             <span class="header-meta-value" th:text="${#lists.size(pathResult.actionResults)}">0</span>
+                        </div>
+                        <div class="header-meta-item" th:if="${not #lists.isEmpty(pathResult.tagLabels)}">
+                            <span class="header-meta-label">Tags</span>
+                            <span class="header-meta-value" th:text="${#strings.listJoin(pathResult.tagLabels, ', ')}"></span>
                         </div>
                     </div>
 

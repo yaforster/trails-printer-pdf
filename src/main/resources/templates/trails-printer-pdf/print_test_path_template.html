@@ -26,6 +26,10 @@
                 <span class="header-meta-label">Actions in Path</span>
                 <span class="header-meta-value" th:text="${#lists.size(context.actionResults)}">0</span>
             </div>
+            <div class="header-meta-item" th:if="${not #lists.isEmpty(context.tagLabels)}">
+                <span class="header-meta-label">Tags</span>
+                <span class="header-meta-value" th:text="${#strings.listJoin(context.tagLabels, ', ')}"></span>
+            </div>
         </div>
     </section>
 
