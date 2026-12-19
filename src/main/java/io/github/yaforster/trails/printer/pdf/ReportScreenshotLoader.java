@@ -57,14 +57,19 @@ final class ReportScreenshotLoader {
         for (Long actionResultId : actionResultIds) {
             PersistedArtifactFile screenshot = screenshotFiles.get(actionResultId);
             if (hasImageContent(screenshot)) {
-                embeddedImages.put(actionResultId, imageDataUri(screenshot));
+                String image = imageDataUri(screenshot);
+                embeddedImages.put(actionResultId, image);
             }
         }
         return Map.copyOf(embeddedImages);
     }
 
     private boolean hasImageContent(PersistedArtifactFile screenshot) {
-        return screenshot != null && screenshot.content() != null && screenshot.content().length > 0;
+        if (screenshot == null) {
+            return false;
+        }
+        byte[] content = screenshot.content();
+        return content.length > 0;
     }
 
     private String imageDataUri(PersistedArtifactFile screenshot) {
