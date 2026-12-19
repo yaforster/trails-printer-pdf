@@ -36,6 +36,7 @@ import static org.mockito.Mockito.when;
 
 class MultiPathReportTest {
 
+    @org.junit.jupiter.api.DisplayName("Should place screenshots in path order when same action was executed in different paths")
     @ParameterizedTest
     @EnumSource(Report.class)
     void shouldPlaceScreenshotsInPathOrder_whenSameActionWasExecutedInDifferentPaths(Report report) throws Exception {

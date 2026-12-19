@@ -13,6 +13,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PdfReportRendererTest {
 
+    @org.junit.jupiter.api.DisplayName("Should preserve template failure as cause when report template cannot be found")
     @Test
     void shouldPreserveTemplateFailureAsCause_whenReportTemplateCannotBeFound() {
         PdfReportRenderer renderer = new PdfReportRenderer(PdfPrinterAutoConfiguration.createReportTemplateEngine());

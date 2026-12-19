@@ -34,6 +34,7 @@ import static org.mockito.Mockito.when;
 
 class PdfPrintServiceTest {
 
+    @org.junit.jupiter.api.DisplayName("Should render escaped result text when printing each report")
     @ParameterizedTest
     @EnumSource(Report.class)
     void shouldRenderEscapedResultText_whenPrintingEachReport(Report report) throws Exception {
@@ -45,6 +46,7 @@ class PdfPrintServiceTest {
         }
     }
 
+    @org.junit.jupiter.api.DisplayName("Should embed screenshot when printing each report")
     @ParameterizedTest
     @EnumSource(Report.class)
     void shouldEmbedScreenshot_whenPrintingEachReport(Report report) throws Exception {
@@ -72,6 +74,7 @@ class PdfPrintServiceTest {
         }
     }
 
+    @org.junit.jupiter.api.DisplayName("Should render empty reports when no actions exist")
     @ParameterizedTest
     @EnumSource(Report.class)
     void shouldRenderEmptyReports_whenNoActionsExist(Report report) throws Exception {
@@ -83,6 +86,7 @@ class PdfPrintServiceTest {
         }
     }
 
+    @org.junit.jupiter.api.DisplayName("Should propagate write failure when output cannot be written")
     @Test
     void shouldPropagateWriteFailure_whenOutputCannotBeWritten() {
         PrintService printer = new PdfPrintService(PdfPrinterAutoConfiguration.createReportTemplateEngine(), mock());

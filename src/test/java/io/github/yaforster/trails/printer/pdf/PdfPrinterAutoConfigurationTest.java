@@ -28,6 +28,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 
 class PdfPrinterAutoConfigurationTest {
 
+    @org.junit.jupiter.api.DisplayName("Should reject another printing registration even when it is primary")
     @Test
     void shouldRejectAnotherPrintingRegistration_evenWhenItIsPrimary() {
         new ApplicationContextRunner().withUserConfiguration(Wrapper.class)
@@ -39,6 +40,7 @@ class PdfPrinterAutoConfigurationTest {
                                               "Invalid Trails composition: exactly one printing registration is required, found 2"));
     }
 
+    @org.junit.jupiter.api.DisplayName("Should discover printer and render when wrapper has no printing configuration")
     @Test
     void shouldDiscoverPrinterAndRender_whenWrapperHasNoPrintingConfiguration() {
         new ApplicationContextRunner().withUserConfiguration(Wrapper.class)
@@ -58,6 +60,7 @@ class PdfPrinterAutoConfigurationTest {
                                       });
     }
 
+    @org.junit.jupiter.api.DisplayName("Should ignore host template engine and properties when rendering")
     @Test
     void shouldIgnoreHostTemplateEngineAndProperties_whenRendering() {
         TemplateEngine hostEngine = mock();
