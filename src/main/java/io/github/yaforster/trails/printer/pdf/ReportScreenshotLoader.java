@@ -34,11 +34,7 @@ final class ReportScreenshotLoader {
     }
 
     private List<Long> uniqueResultIds(List<PersistedActionResult> actions) {
-        return actions.stream()
-                      .map(PersistedActionResult::id)
-                      .filter(Objects::nonNull)
-                      .distinct()
-                      .toList();
+        return actions.stream().map(PersistedActionResult::id).filter(Objects::nonNull).distinct().toList();
     }
 
     private Map<Long, PersistedArtifactFile> loadScreenshotFiles(List<Long> actionResultIds) {
@@ -74,8 +70,7 @@ final class ReportScreenshotLoader {
 
     private String imageDataUri(PersistedArtifactFile screenshot) {
         String contentType = supportedImageContentType(screenshot.contentType());
-        String encodedImage = Base64.getEncoder()
-                                    .encodeToString(screenshot.content());
+        String encodedImage = Base64.getEncoder().encodeToString(screenshot.content());
         return "data:" + contentType + ";base64," + encodedImage;
     }
 
@@ -84,8 +79,7 @@ final class ReportScreenshotLoader {
         if (contentType == null) {
             return "image/png";
         }
-        String normalized = contentType.trim()
-                                       .toLowerCase(Locale.ROOT);
+        String normalized = contentType.trim().toLowerCase(Locale.ROOT);
         return switch (normalized) {
             case "image/png", "image/jpeg", "image/gif", "image/bmp", "image/webp" -> normalized;
             default -> "image/png";

@@ -62,18 +62,14 @@ public final class PdfPrintService implements PrintService {
 
     private List<PersistedActionResult> actionsInTestRun(TestRunPrintContext testRun) {
         List<TestPathPrintContext> paths = testRun.testSetPrintContexts()
-                                                  .stream()
-                                                  .flatMap(browserResult -> browserResult.pathPrintContexts()
-                                                                                         .stream())
-                                                  .toList();
+                .stream()
+                .flatMap(browserResult -> browserResult.pathPrintContexts().stream())
+                .toList();
         return actionsInPaths(paths);
     }
 
     private List<PersistedActionResult> actionsInPaths(List<TestPathPrintContext> paths) {
-        return paths.stream()
-                    .flatMap(path -> path.actionResults()
-                                         .stream())
-                    .toList();
+        return paths.stream().flatMap(path -> path.actionResults().stream()).toList();
     }
 
 }

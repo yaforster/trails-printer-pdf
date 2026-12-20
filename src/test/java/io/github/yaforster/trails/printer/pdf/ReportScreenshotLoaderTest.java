@@ -1,5 +1,14 @@
 package io.github.yaforster.trails.printer.pdf;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
+
 import io.github.yaforster.trails.app.services.ActionResultScreenshotQueryService;
 import io.github.yaforster.trails.app.services.ActionResultScreenshotQueryService.ActionScreenshots;
 import io.github.yaforster.trails.core.persisted.ActionResultType;
@@ -15,15 +24,6 @@ import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoInteractions;
-import static org.mockito.Mockito.when;
-
 class ReportScreenshotLoaderTest {
 
     @org.junit.jupiter.api.DisplayName("Should batch screenshot queries when report exceeds one batch")
@@ -32,18 +32,16 @@ class ReportScreenshotLoaderTest {
         ActionResultScreenshotQueryService query = mock();
         ReportScreenshotLoader screenshots = new ReportScreenshotLoader(query);
         List<PersistedActionResult> actions = LongStream.rangeClosed(1, 101)
-                                                        .mapToObj(id -> new PersistedActionResult(id, 78L, 10L,
-                                                                "Confirm order", "Accepted", ActionResultType.SUCCESS,
-                                                                null))
-                                                        .toList();
+                .mapToObj(id -> new PersistedActionResult(id, 78L, 10L, "Confirm order", "Accepted",
+                        ActionResultType.SUCCESS, null))
+                .toList();
 
         screenshots.loadForActions(actions);
 
         ArgumentCaptor<ActionScreenshots> requests = ArgumentCaptor.forClass(ActionScreenshots.class);
         verify(query, times(2)).findAll(requests.capture());
-        assertThat(requests.getAllValues()).containsExactly(new ActionScreenshots(LongStream.rangeClosed(1, 100)
-                                                                                            .boxed()
-                                                                                            .toList()),
+        assertThat(requests.getAllValues()).containsExactly(
+                new ActionScreenshots(LongStream.rangeClosed(1, 100).boxed().toList()),
                 new ActionScreenshots(List.of(101L)));
     }
 
@@ -91,9 +89,9 @@ class ReportScreenshotLoaderTest {
     @Test
     void shouldKeepSeparateScreenshots_whenSameActionDefinitionHasDifferentResults() {
         ActionResultScreenshotQueryService query = mock();
-        when(query.findAll(any())).thenReturn(
-                Map.of(1L, new PersistedArtifactFile(9L, "screenshot", "image/png", new byte[]{1, 2, 3}), 2L,
-                        new PersistedArtifactFile(9L, "screenshot", "image/png", new byte[]{4, 5, 6})));
+        when(query.findAll(any()))
+                .thenReturn(Map.of(1L, new PersistedArtifactFile(9L, "screenshot", "image/png", new byte[]{1, 2, 3}),
+                        2L, new PersistedArtifactFile(9L, "screenshot", "image/png", new byte[]{4, 5, 6})));
 
         Map<Long, String> screenshots = new ReportScreenshotLoader(query).loadForActions(List.of(
                 new PersistedActionResult(1L, 78L, 10L, "Confirm order", "Accepted", ActionResultType.SUCCESS, null),
@@ -109,8 +107,8 @@ class ReportScreenshotLoaderTest {
             "image/webp,image/webp"})
     void shouldPreserveSupportedImageTypes_whenEmbeddingScreenshots(String storedType, String expectedType) {
         ActionResultScreenshotQueryService query = mock();
-        when(query.findAll(any())).thenReturn(
-                Map.of(1L, new PersistedArtifactFile(9L, "screenshot", storedType, new byte[]{1, 2, 3})));
+        when(query.findAll(any()))
+                .thenReturn(Map.of(1L, new PersistedArtifactFile(9L, "screenshot", storedType, new byte[]{1, 2, 3})));
 
         Map<Long, String> screenshots = new ReportScreenshotLoader(query).loadForActions(List.of(
                 new PersistedActionResult(1L, 78L, 10L, "Confirm order", "Accepted", ActionResultType.SUCCESS, null)));
@@ -124,8 +122,8 @@ class ReportScreenshotLoaderTest {
     @ValueSource(strings = {"application/octet-stream", "image/svg+xml"})
     void shouldRetainPngFallback_whenImageTypeIsMissingOrUnsupported(String storedType) {
         ActionResultScreenshotQueryService query = mock();
-        when(query.findAll(any())).thenReturn(
-                Map.of(1L, new PersistedArtifactFile(9L, "screenshot", storedType, new byte[]{1, 2, 3})));
+        when(query.findAll(any()))
+                .thenReturn(Map.of(1L, new PersistedArtifactFile(9L, "screenshot", storedType, new byte[]{1, 2, 3})));
 
         Map<Long, String> screenshots = new ReportScreenshotLoader(query).loadForActions(List.of(
                 new PersistedActionResult(1L, 78L, 10L, "Confirm order", "Accepted", ActionResultType.SUCCESS, null)));
@@ -140,7 +138,8 @@ class ReportScreenshotLoaderTest {
         IllegalStateException failure = new IllegalStateException("Storage unavailable");
         when(query.findAll(any())).thenThrow(failure);
 
-        assertThatThrownBy(() -> new ReportScreenshotLoader(query).loadForActions(List.of(new PersistedActionResult(1L,
-                78L, 10L, "Confirm order", "Accepted", ActionResultType.SUCCESS, null)))).isSameAs(failure);
+        assertThatThrownBy(() -> new ReportScreenshotLoader(query).loadForActions(List.of(
+                new PersistedActionResult(1L, 78L, 10L, "Confirm order", "Accepted", ActionResultType.SUCCESS, null))))
+                .isSameAs(failure);
     }
 }

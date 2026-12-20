@@ -1,5 +1,11 @@
 package io.github.yaforster.trails.printer.pdf;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
 import io.github.yaforster.trails.app.services.ActionResultScreenshotQueryService;
 import io.github.yaforster.trails.app.services.PrintService;
 import io.github.yaforster.trails.core.data.ResultIndicator;
@@ -18,19 +24,13 @@ import java.sql.Timestamp;
 import java.util.List;
 import java.util.Map;
 import javax.imageio.ImageIO;
+import org.apache.pdfbox.cos.COSName;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
-import org.apache.pdfbox.cos.COSName;
 import org.apache.pdfbox.text.PDFTextStripper;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 class PdfPrintServiceTest {
 
@@ -62,10 +62,8 @@ class PdfPrintServiceTest {
         try (PDDocument document = PDDocument.load(output.toByteArray())) {
             int images = 0;
             for (PDPage page : document.getPages()) {
-                for (COSName name : page.getResources()
-                                        .getXObjectNames()) {
-                    if (page.getResources()
-                            .isImageXObject(name)) {
+                for (COSName name : page.getResources().getXObjectNames()) {
+                    if (page.getResources().isImageXObject(name)) {
                         images++;
                     }
                 }

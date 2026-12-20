@@ -1,5 +1,9 @@
 package io.github.yaforster.trails.printer.pdf;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
 import io.github.yaforster.trails.app.services.ActionResultScreenshotQueryService;
 import io.github.yaforster.trails.app.services.ActionResultScreenshotQueryService.ActionScreenshots;
 import io.github.yaforster.trails.app.services.PrintService;
@@ -30,10 +34,6 @@ import org.apache.pdfbox.pdmodel.graphics.image.PDImageXObject;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
-
 class MultiPathReportTest {
 
     @org.junit.jupiter.api.DisplayName("Should place screenshots in path order when same action was executed in different paths")
@@ -41,8 +41,8 @@ class MultiPathReportTest {
     @EnumSource(Report.class)
     void shouldPlaceScreenshotsInPathOrder_whenSameActionWasExecutedInDifferentPaths(Report report) throws Exception {
         ActionResultScreenshotQueryService screenshotQuery = mock();
-        when(screenshotQuery.findAll(new ActionScreenshots(List.of(101L, 102L)))).thenReturn(
-                Map.of(101L, screenshot(Color.RED), 102L, screenshot(Color.BLUE)));
+        when(screenshotQuery.findAll(new ActionScreenshots(List.of(101L, 102L))))
+                .thenReturn(Map.of(101L, screenshot(Color.RED), 102L, screenshot(Color.BLUE)));
         PrintService printer = new PdfPrintService(PdfPrinterAutoConfiguration.createReportTemplateEngine(),
                 screenshotQuery);
         List<TestPathPrintContext> paths = List.of(path(78L, 101L), path(79L, 102L));
@@ -89,14 +89,11 @@ class MultiPathReportTest {
             parser.parse();
             List<Object> tokens = parser.getTokens();
             for (int index = 1; index < tokens.size(); index++) {
-                if (tokens.get(index) instanceof Operator operator && operator.getName()
-                                                                              .equals("Do")) {
+                if (tokens.get(index) instanceof Operator operator && operator.getName().equals("Do")) {
                     COSName imageName = (COSName) tokens.get(index - 1);
-                    PDXObject resource = page.getResources()
-                                             .getXObject(imageName);
+                    PDXObject resource = page.getResources().getXObject(imageName);
                     if (resource instanceof PDImageXObject image) {
-                        colors.add(image.getImage()
-                                        .getRGB(0, 0));
+                        colors.add(image.getImage().getRGB(0, 0));
                     }
                 }
             }

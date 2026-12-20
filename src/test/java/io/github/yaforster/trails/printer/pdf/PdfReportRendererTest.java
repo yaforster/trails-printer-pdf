@@ -1,5 +1,7 @@
 package io.github.yaforster.trails.printer.pdf;
 
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
 import io.github.yaforster.trails.core.print.TestPathPrintContext;
 import io.github.yaforster.trails.core.test.Browser;
 import java.io.ByteArrayOutputStream;
@@ -8,8 +10,6 @@ import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.thymeleaf.exceptions.TemplateInputException;
-
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PdfReportRendererTest {
 
@@ -20,10 +20,9 @@ class PdfReportRendererTest {
         TestPathPrintContext path = new TestPathPrintContext(1L, 2L, "Checkout", Browser.CHROME, List.of());
         RenderConfiguration renderConfig = new RenderConfiguration("missing-report", path, Map.of());
 
-        assertThatThrownBy(
-                () -> renderer.render(renderConfig, new ByteArrayOutputStream())).isInstanceOf(IOException.class)
-                                                                                 .hasMessage("Could not render PDF")
-                                                                                 .hasCauseInstanceOf(
-                                                                                         TemplateInputException.class);
+        assertThatThrownBy(() -> renderer.render(renderConfig, new ByteArrayOutputStream()))
+                .isInstanceOf(IOException.class)
+                .hasMessage("Could not render PDF")
+                .hasCauseInstanceOf(TemplateInputException.class);
     }
 }

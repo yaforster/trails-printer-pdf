@@ -20,8 +20,7 @@ public class PdfPrinterAutoConfiguration {
     @Bean
     TrailsPrintingRegistration trailsPdfPrinter(TrailsPersistenceRegistration persistence) {
         SpringTemplateEngine reportTemplates = createReportTemplateEngine();
-        ActionResultScreenshotQueryService screenshotQuery = persistence.ports()
-                                                                        .actionResultScreenshotQueryService();
+        ActionResultScreenshotQueryService screenshotQuery = persistence.ports().actionResultScreenshotQueryService();
         return new TrailsPrintingRegistration(new AdapterId("pdf"),
                 new PdfPrintService(reportTemplates, screenshotQuery));
     }
